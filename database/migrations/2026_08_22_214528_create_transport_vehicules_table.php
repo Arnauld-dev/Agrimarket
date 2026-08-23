@@ -18,6 +18,9 @@ return new class extends Migration
             $table->string('registration_number', 20)->unique();
             $table->decimal('capacity', 10, 2);
             $table->string('capacity_unit', 20);
+            $table->string('brand', 100)->nullable();
+            $table->string('model', 100)->nullable();
+            $table->unsignedSmallInteger('year')->nullable();
             $table->enum('status', ['active', 'inactive'])->default('active');
 
             $table->timestamps();

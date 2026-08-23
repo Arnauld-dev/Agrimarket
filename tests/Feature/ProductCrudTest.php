@@ -13,7 +13,7 @@ class ProductCrudTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_producer_can_create_read_update_and_delete_own_product(): void
+    public function test_producer_can_create_read_update_and_delete_own_product_via_api(): void
     {
         $user = $this->producer();
         $category = Category::create(['name' => 'Céréales', 'slug' => 'cereales']);
@@ -34,7 +34,9 @@ class ProductCrudTest extends TestCase
 
     public function test_product_creation_validates_required_fields(): void
     {
-        $this->actingAs($this->producer())->postJson('/api/producer/products', [])->assertUnprocessable()->assertJsonValidationErrors(['category_id', 'name', 'quantity_available', 'price_per_unit', 'province', 'commune']);
+        $this->actingAs($this->producer())->postJson('/api/producer/products', [])
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors(['category_id', 'name', 'quantity_available', 'price_per_unit', 'province', 'commune']);
     }
 
     public function test_producer_cannot_read_update_or_delete_another_producers_product(): void
@@ -50,6 +52,54 @@ class ProductCrudTest extends TestCase
         $this->assertDatabaseHas('products', ['id' => $product->id, 'name' => $product->name]);
     }
 
+    public function test_producer_can_manage_products_via_web_interfaces(): void
+    {
+        $user = $this->producer();
+        $category = Category::create(['name' => 'Fruits', 'slug' => 'fruits']);
+
+        // 1. Liste
+        $this->actingAs($user)->get(route('producer.products.index'))->assertOk();
+
+        // 2. Formulaire de création
+        $this->actingAs($user)->get(route('producer.products.create'))->assertOk();
+
+        // 3. Soumission création
+        $data = $this->productData($category);
+        $response = $this->actingAs($user)->post(route('producer.products.store'), $data);
+        $response->assertRedirect(route('producer.products.index'))->assertSessionHas('success');
+        $product = Product::where('name', $data['name'])->firstOrFail();
+
+        // 4. Consultation détail
+        $this->actingAs($user)->get(route('producer.products.show', $product))->assertOk()->assertSee($product->name);
+
+        // 5. Formulaire de modification
+        $this->actingAs($user)->get(route('producer.products.edit', $product))->assertOk();
+
+        // 6. Soumission modification
+        $updateResponse = $this->actingAs($user)->put(route('producer.products.update', $product), array_merge($data, ['name' => 'Mangues fraîches']));
+        $updateResponse->assertSessionHasNoErrors();
+        $updateResponse->assertRedirect(route('producer.products.show', $product))->assertSessionHas('success');
+        $this->assertDatabaseHas('products', ['id' => $product->id, 'name' => 'Mangues fraîches']);
+
+        // 7. Suppression
+        $deleteResponse = $this->actingAs($user)->delete(route('producer.products.destroy', $product));
+        $deleteResponse->assertRedirect(route('producer.products.index'))->assertSessionHas('success');
+        $this->assertDatabaseMissing('products', ['id' => $product->id]);
+    }
+
+    public function test_web_authorization_blocks_unauthorized_producers(): void
+    {
+        $owner = $this->producer();
+        $intruder = $this->producer();
+        $category = Category::create(['name' => 'Tubercules', 'slug' => 'tubercules']);
+        $product = Product::create($this->productData($category) + ['producer_id' => $owner->producerProfile->id, 'slug' => 'manioc-test']);
+
+        $this->actingAs($intruder)->get(route('producer.products.show', $product))->assertForbidden();
+        $this->actingAs($intruder)->get(route('producer.products.edit', $product))->assertForbidden();
+        $this->actingAs($intruder)->put(route('producer.products.update', $product), ['name' => 'Hacked'])->assertForbidden();
+        $this->actingAs($intruder)->delete(route('producer.products.destroy', $product))->assertForbidden();
+    }
+
     private function producer(): User
     {
         $user = User::factory()->create(['role' => 'producer']);
@@ -62,7 +112,7 @@ class ProductCrudTest extends TestCase
         return [
             'category_id' => $category->id,
             'name' => 'Maïs blanc',
-            'description' => 'Récolte locale.',
+            'description' => 'Récolte locale de qualité.',
             'quantity_available' => 500,
             'unit' => 'kg',
             'price_per_unit' => 1200,

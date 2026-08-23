@@ -19,6 +19,7 @@ Route::get('/', function () {
 
 Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->group(function () {
     Route::resource('categories', \App\Http\Controllers\AdminCategoryController::class);
+    Route::resource('users', \App\Http\Controllers\AdminUserController::class);
 });
 
 Route::middleware(['auth', 'role:producer'])->prefix('producer')->name('producer.')->group(function () {
@@ -29,6 +30,10 @@ Route::middleware(['auth', 'role:producer'])->prefix('producer')->name('producer
     Route::get('/products/{product}/edit', [\App\Http\Controllers\ProductController::class, 'edit'])->name('products.edit');
     Route::put('/products/{product}', [\App\Http\Controllers\ProductController::class, 'update'])->name('products.update');
     Route::delete('/products/{product}', [\App\Http\Controllers\ProductController::class, 'destroy'])->name('products.destroy');
+});
+
+Route::middleware(['auth', 'role:transporter'])->prefix('transporter')->name('transporter.')->group(function () {
+    Route::resource('vehicles', \App\Http\Controllers\TransporterVehicleController::class);
 });
 
 Route::get('/dashboard', function (\Illuminate\Http\Request $request) {

@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests;
 
+use App\Models\Product;
 use Illuminate\Foundation\Http\FormRequest;
 
 class ProductRequest extends FormRequest
@@ -13,7 +14,15 @@ class ProductRequest extends FormRequest
         }
 
         $product = $this->route('product');
-        return ! $product || $this->user()->can('update', $product);
+        if (! $product) {
+            return true;
+        }
+
+        if (is_numeric($product) || is_string($product)) {
+            $product = Product::find($product);
+        }
+
+        return $product ? $this->user()->can('update', $product) : true;
     }
 
     public function rules(): array
@@ -44,12 +53,20 @@ class ProductRequest extends FormRequest
     public function messages(): array
     {
         return [
+            'category_id.required' => 'La catégorie est obligatoire.',
             'category_id.exists' => 'La catégorie sélectionnée est invalide.',
             'name.required' => 'Le nom du produit est obligatoire.',
+            'quantity_available.required' => 'La quantité disponible est obligatoire.',
             'quantity_available.min' => 'La quantité doit être supérieure ou égale à 0.',
+            'price_per_unit.required' => 'Le prix unitaire est obligatoire.',
             'price_per_unit.min' => 'Le prix doit être supérieur ou égal à 0.',
-            'available_until.after_or_equal' => 'La disponibilité doit commencer avant sa fin.',
+            'province.required' => 'La province est obligatoire.',
+            'commune.required' => 'La commune est obligatoire.',
+            'status.required' => 'Le statut est obligatoire.',
+            'available_until.after_or_equal' => 'La date de fin de disponibilité doit être postérieure ou égale à la date de début.',
             'images.*.image' => 'Chaque fichier doit être une image valide.',
+            'images.*.mimes' => 'Les images doivent être au format jpg, jpeg, png ou webp.',
+            'images.*.max' => 'La taille maximale d\'une image est de 5 Mo.',
         ];
     }
 }
