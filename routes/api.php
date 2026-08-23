@@ -33,6 +33,7 @@ Route::middleware('auth')->group(function () {
 		Route::put('producer/products/{product}', [ProductController::class, 'producerUpdate']);
 		Route::patch('producer/products/{product}', [ProductController::class, 'producerUpdate']);
 		Route::delete('producer/products/{product}', [ProductController::class, 'producerDestroy']);
+		Route::apiResource('producer/farms', \App\Http\Controllers\ProducerFarmController::class);
 	});
 
 	Route::middleware('role:buyer')->group(function () {

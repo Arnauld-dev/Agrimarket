@@ -20,5 +20,6 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         \Illuminate\Support\Facades\Gate::policy(\App\Models\TransportVehicule::class, \App\Policies\TransportVehiculePolicy::class);
+        \Illuminate\Support\Facades\Gate::policy(\App\Models\Farm::class, \App\Policies\FarmPolicy::class);
     }
 }
