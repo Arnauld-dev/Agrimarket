@@ -56,3 +56,31 @@ If you discover a security vulnerability within Laravel, please send an e-mail t
 ## License
 
 The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+
+## description for project
+AgriMarket Burundi is a digital platform dedicated to the marketing and commercialization of agricultural products in Burundi. Its main purpose is to connect farmers, cooperatives, buyers, traders, processors, suppliers and other stakeholders across the agricultural value chain.
+
+The platform enables farmers to publish their available products, specify quantities, prices, locations and availability periods. Buyers can search for agricultural products, compare offers, contact producers and place orders directly through the platform.
+
+AgriMarket also provides access to agricultural inputs such as seeds, fertilizers, pesticides and farming equipment, while giving users access to useful agricultural market information.
+
+The main objective is to reduce market-access challenges, increase farmers' visibility, facilitate connections between supply and demand, improve price transparency and contribute to increasing farmers' incomes.
+
+The platform will include features such as:
+
+ Farmer and cooperative management
+ Agricultural product marketplace
+ Product and inventory management
+Product search and filtering
+Shopping cart and order management
+Price and transaction management
+Delivery management
+ Communication between buyers and sellers
+Farmer and product ratings
+Agricultural inputs marketplace
+Dashboards and analytics
+Notifications
+Farmer and product location
+Authentication and role management
+
+AgriMarket Burundi: connecting farmers to markets, digitizing agricultural trade, and creating new economic opportunities across Burundi's agricultural sector.
