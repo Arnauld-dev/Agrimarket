@@ -12,6 +12,8 @@
         <div class="nav-links">
             <a class="side-link {{ request()->routeIs('dashboard') ? 'current' : '' }}" href="{{ route('dashboard') }}"><span>⌂</span> Tableau de bord</a>
             <a class="side-link {{ request()->routeIs('marketplace') ? 'current' : '' }}" href="{{ route('marketplace') }}"><span>◈</span> Marché</a>
+            @if(Auth::user()->role === 'producer')<a class="side-link {{ request()->routeIs('producer.products.*') ? 'current' : '' }}" href="{{ route('producer.products.index') }}"><span>▤</span> Mes produits</a>@endif
+            @if(Auth::user()->role === 'admin')<a class="side-link {{ request()->routeIs('admin.categories.*') ? 'current' : '' }}" href="{{ route('admin.categories.index') }}"><span>◫</span> Catégories</a>@endif
             <a class="side-link {{ request()->routeIs('orders.*') ? 'current' : '' }}" href="{{ route('orders.index') }}"><span>▣</span> Commandes</a>
             <a class="side-link {{ request()->routeIs('cart.*') ? 'current' : '' }}" href="{{ route('cart.index') }}"><span>◇</span> Panier</a>
             <a class="side-link {{ request()->routeIs('transport-requests.*') ? 'current' : '' }}" href="{{ route('transport-requests.index') }}"><span>⌁</span> Transport</a>
