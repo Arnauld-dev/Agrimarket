@@ -16,4 +16,5 @@ class Product extends Model
     public function favoritedBy() { return $this->belongsToMany(User::class, 'favorites'); }
     public function warehouseStocks() { return $this->hasMany(WarehouseStock::class); }
     public function exportRequests() { return $this->hasMany(ExportRequest::class); }
+    public function reviews() { return $this->morphMany(Review::class, 'reviewable'); }
 }

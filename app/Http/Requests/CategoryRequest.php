@@ -21,13 +21,4 @@ class CategoryRequest extends FormRequest
             'status' => ['sometimes', 'in:active,inactive'],
         ];
     }
-
-    public function messages(): array
-    {
-        return [
-            'name.required' => 'Le nom de la catégorie est obligatoire.',
-            'name.max' => 'Le nom ne peut pas dépasser 255 caractères.',
-            'status.in' => 'Le statut doit être actif ou inactif.',
-        ];
-    }
 }

@@ -197,7 +197,7 @@
                         [
                             'name' => 'Maïs',
                             'origin' => 'Gitega',
-                            'price' => '1,200',
+                            'price' => '3000',
                             'unit' => 'kg',
                             'rating' => '4.8',
                             'reviews' => '120',
@@ -215,7 +215,7 @@
                         [
                             'name' => 'Pommes de terre',
                             'origin' => 'Kayanza',
-                            'price' => '1,000',
+                            'price' => '2,000',
                             'unit' => 'kg',
                             'rating' => '4.7',
                             'reviews' => '76',
@@ -224,7 +224,7 @@
                         [
                             'name' => 'Bananes',
                             'origin' => 'Bubanza',
-                            'price' => '2,000',
+                            'price' => '1,500',
                             'unit' => 'kg',
                             'rating' => '4.6',
                             'reviews' => '64',
@@ -233,7 +233,7 @@
                         [
                             'name' => 'Tomates',
                             'origin' => 'Mwaro',
-                            'price' => '2,500',
+                            'price' => '3000',
                             'unit' => 'kg',
                             'rating' => '4.8',
                             'reviews' => '82',
@@ -242,7 +242,7 @@
                         [
                             'name' => 'Avocats',
                             'origin' => 'Bujumbura',
-                            'price' => '2,000',
+                            'price' => '12,000',
                             'unit' => 'kg',
                             'rating' => '4.9',
                             'reviews' => '55',

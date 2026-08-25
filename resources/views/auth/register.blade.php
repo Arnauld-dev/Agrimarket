@@ -49,9 +49,9 @@
                 Déjà inscrit ?
             </a>
 
-            <x-primary-button class="ms-4 register-submit">
+            <button class="ms-4 register-submit">
                 Créer mon compte
-            </x-primary-button>
+            </button>
         </div>
     </form>
     <a class="auth-home-link register-home-link" href="{{ url('/') }}">&larr; Retour à l’accueil</a>

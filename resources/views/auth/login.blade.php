@@ -40,9 +40,7 @@
         </div>
 
         <div class="login-actions flex items-center justify-end mt-4">
-            <x-primary-button class="ms-3 login-submit">
-                Se connecter
-            </x-primary-button>
+            <button class="ms-3 login-submit">Se connecter </button>
         </div>
     </form>
     <p class="login-register">Pas encore de compte ? <a href="{{ route('register') }}">Créer un compte</a></p>
