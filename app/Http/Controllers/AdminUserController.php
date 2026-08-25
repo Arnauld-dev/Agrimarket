@@ -16,7 +16,9 @@ class AdminUserController extends Controller
     {
         $users = User::query()
             ->when($request->filled('role'), fn ($query) => $query->where('role', $request->string('role')))
+
             ->when($request->filled('status'), fn ($query) => $query->where('status', $request->string('status')))
+
             ->when($request->filled('search'), function ($query) use ($request) {
                 $term = '%' . $request->string('search') . '%';
                 $query->where(function ($sub) use ($term) {

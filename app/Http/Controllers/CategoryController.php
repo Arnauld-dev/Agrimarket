@@ -23,7 +23,8 @@ class CategoryController extends Controller
     {
         $data = $request->validate(['name' => ['required', 'string', 'max:255'], 'description' => ['nullable', 'string']]);
         $data['slug'] = str()->slug($data['name']);
-        return response()->json(Category::create($data), 201);
+        //storage categories
+        return $request->is('api/*')?response()->json(Category::create($data), 201):route('admin.categories.index');
     }
 
     /**

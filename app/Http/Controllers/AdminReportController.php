@@ -48,8 +48,6 @@ class AdminReportController extends Controller
             'resolved_at' => in_array($data['status'], ['resolved', 'rejected']) ? now() : null,
         ]);
 
-        return redirect()
-            ->route('admin.reports.index')
-            ->with('status', 'Signalement mis à jour.');
+        return redirect()->route('admin.reports.index')->with('status', 'Signalement mis à jour.');
     }
 }
