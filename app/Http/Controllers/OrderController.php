@@ -47,7 +47,8 @@ class OrderController extends Controller
                 $product->decrement('quantity_available', $item['quantity']);
             }
             $deliveryFee = $data['delivery_fee'] ?? 0;
-            $order = Order::create(array_merge($data, ['order_number' => 'AGR-' . now()->format('YmdHis') . '-' . str()->upper(str()->random(4)), 'subtotal' => $subtotal, 'delivery_fee' => $deliveryFee, 'total_amount' => $subtotal + $deliveryFee, 'currency' => $data['currency'] ?? 'Fbu', 'ordered_at' => now()]));
+            $orderNumber = 'AM' . str_pad(((Order::max('id') ?? 0) + 1), 4, '0', STR_PAD_LEFT);
+            $order = Order::create(array_merge($data, ['order_number' => $orderNumber, 'subtotal' => $subtotal, 'delivery_fee' => $deliveryFee, 'total_amount' => $subtotal + $deliveryFee, 'currency' => $data['currency'] ?? 'Fbu', 'ordered_at' => now()]));
             $order->items()->createMany($items);
             return $order;
         });
@@ -69,7 +70,7 @@ class OrderController extends Controller
     public function update(Request $request, string $id)
     {
         $order = Order::findOrFail($id);
-        $order->update($request->validate(['status' => ['required', 'in:pending,confirmed,shipped'], 'notes' => ['nullable', 'string']]));
+        $order->update($request->validate(['status' => ['required', 'in:pending,confirmed,shipped,delivered,cancelled'], 'notes' => ['nullable', 'string']]));
         return response()->json($order->fresh());
     }
 

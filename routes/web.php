@@ -14,7 +14,12 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
-    return view('welcome');
+    $categories = Category::all();
+    $popularProducts = Product::with('images')
+    ->latest()
+    ->take(6)
+    ->get();
+    return view('welcome',compact('categories','popularProducts'));
 });
 
 Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->group(function () {
@@ -98,6 +103,25 @@ Route::middleware('auth')->group(function () {
         abort_unless($allowed, 403);
         return view('order-show', compact('order'));
     })->name('orders.show');
+    Route::patch('/orders/{order}/status', function (\Illuminate\Http\Request $request, Order $order) {
+        $allowed = $order->buyer?->user_id === $request->user()->id 
+            || $order->items()->where('producer_id', $request->user()->producerProfile?->id)->exists()
+            || $request->user()->role === 'admin';
+        abort_unless($allowed, 403);
+        $data = $request->validate([
+            'status' => ['required', 'in:pending,confirmed,shipped,delivered,cancelled']
+        ]);
+        $order->status = $data['status'];
+        if ($data['status'] === 'confirmed' && !$order->confirmed_at) {
+            $order->confirmed_at = now();
+        } elseif ($data['status'] === 'delivered' && !$order->delivered_at) {
+            $order->delivered_at = now();
+        } elseif ($data['status'] === 'cancelled' && !$order->canceled_at) {
+            $order->canceled_at = now();
+        }
+        $order->save();
+        return redirect()->route('orders.show', $order)->with('status', 'Statut de la commande mis à jour.');
+    })->name('orders.updateStatus');
     Route::get('/messages', function (Request $request) {
         $contacts = User::where('id', '!=', $request->user()->id)->orderBy('name')->get();
         $selectedContact = $contacts->firstWhere('id', $request->integer('with')) ?? $contacts->first();

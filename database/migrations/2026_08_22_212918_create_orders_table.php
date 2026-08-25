@@ -19,10 +19,11 @@ return new class extends Migration
             $table->decimal('delivery_fee', 10, 2);
             $table->decimal('total_amount', 10, 2);
             $table->string('currency', 3);
-            $table->enum('status', ['pending', 'confirmed', 'shipped'])->default('pending');
+            $table->enum('status', ['pending', 'confirmed', 'shipped', 'delivered', 'cancelled'])->default('pending');
             $table->text('delivery_address');
             $table->string('delivery_province');
             $table->string('delivery_commune');
+            $table->string('payment_method')->nullable();
             $table->text('notes')->nullable();
             $table->timestamp('ordered_at')->useCurrent();
             $table->timestamp('confirmed_at')->nullable();

@@ -15,6 +15,6 @@ class TransportVehicule extends Model
     public function transporter() {
 
          return $this->belongsTo(TransporterProfile::class, 'transporter_id');
-         
+
          }
 }

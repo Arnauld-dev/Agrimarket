@@ -72,7 +72,8 @@ class CartController extends Controller
         $data = $request->validate(['delivery_address' => ['required', 'string'], 'delivery_province' => ['required', 'string'], 'delivery_commune' => ['required', 'string'], 'payment_method' => ['required', 'in:delivery,mobile_money,bank_transfer'], 'notes' => ['nullable', 'string']]);
         $order = DB::transaction(function () use ($request, $items, $subtotal, $deliveryFee, $data) {
             $buyer = BuyerProfile::firstOrCreate(['user_id' => $request->user()->id], ['buyer_type' => 'individual']);
-            $order = Order::create(array_merge($data, ['buyer_id' => $buyer->id, 'order_number' => 'AGR-' . now()->format('YmdHis') . '-' . str()->upper(str()->random(4)), 'subtotal' => $subtotal, 'delivery_fee' => $deliveryFee, 'total_amount' => $subtotal + $deliveryFee, 'currency' => 'Fbu', 'ordered_at' => now()]));
+            $orderNumber = 'AM' . str_pad(((Order::max('id') ?? 0) + 1), 4, '0', STR_PAD_LEFT);
+            $order = Order::create(array_merge($data, ['buyer_id' => $buyer->id, 'order_number' => $orderNumber, 'subtotal' => $subtotal, 'delivery_fee' => $deliveryFee, 'total_amount' => $subtotal + $deliveryFee, 'currency' => 'Fbu', 'ordered_at' => now()]));
             foreach ($items as $item) {
                 $product = Product::lockForUpdate()->findOrFail($item['product']->id);
                 abort_if($product->status !== 'disponible' || $product->quantity_available < $item['quantity'], 422, 'Le stock a changé pour ' . $product->name . '.');

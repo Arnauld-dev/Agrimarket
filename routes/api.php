@@ -11,7 +11,7 @@ use App\Http\Controllers\ReviewController;
 use App\Http\Controllers\TransportRequestController;
 use Illuminate\Support\Facades\Route;
 
-Route::middleware('auth')->group(function () {
+Route::middleware('auth')->name('api.')->group(function () {
 	Route::apiResource('products', ProductController::class)->only(['index', 'show']);
 	Route::get('categories', [CategoryController::class, 'index']);
 	Route::get('categories/{category}', [CategoryController::class, 'show']);

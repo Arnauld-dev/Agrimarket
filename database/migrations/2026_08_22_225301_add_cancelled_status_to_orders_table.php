@@ -13,7 +13,7 @@ return new class extends Migration
     public function up(): void
     {
         if (Schema::getConnection()->getDriverName() === 'mysql') {
-            DB::statement("ALTER TABLE orders MODIFY status ENUM('pending', 'confirmed', 'shipped', 'cancelled') NOT NULL DEFAULT 'pending'");
+            DB::statement("ALTER TABLE orders MODIFY status ENUM('pending', 'confirmed', 'shipped', 'delivered', 'cancelled') NOT NULL DEFAULT 'pending'");
         }
     }
 
@@ -23,7 +23,7 @@ return new class extends Migration
     public function down(): void
     {
         if (Schema::getConnection()->getDriverName() === 'mysql') {
-            DB::statement("ALTER TABLE orders MODIFY status ENUM('pending', 'confirmed', 'shipped') NOT NULL DEFAULT 'pending'");
+            DB::statement("ALTER TABLE orders MODIFY status ENUM('pending', 'confirmed', 'shipped', 'delivered') NOT NULL DEFAULT 'pending'");
         }
     }
 };
